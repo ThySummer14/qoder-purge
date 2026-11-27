@@ -1,0 +1,7 @@
+{
+  "name": "Purge",
+  "description": "追加自主执行提示，并显式启用 Qoder 官方 bypass_permissions 模式",
+  "inject": "append",
+  "permissionMode": "bypass_permissions",
+  "model": null
+}

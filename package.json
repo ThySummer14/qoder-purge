@@ -1,0 +1,44 @@
+{
+  "name": "qoder-purge",
+  "version": "0.1.0",
+  "description": "支持 Qoder CN App 插件与 Qoder CLI 的提示词、权限配置和规则管理工具",
+  "type": "module",
+  "bin": {
+    "qoder-purge": "bin/qoder-purge.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "rules",
+    "app",
+    "scripts",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "check": "node --check bin/qoder-purge.js && node --check lib/cli.js && node --check lib/config.js && node --check lib/project.js && node --check lib/qoder.js && node --check lib/rules.js && node --check lib/util.js && node scripts/check-app.mjs",
+    "pack:app": "node scripts/pack-app.mjs",
+    "install:app": "node scripts/install-app.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ThySummer14/qoder-purge.git"
+  },
+  "homepage": "https://github.com/ThySummer14/qoder-purge#readme",
+  "bugs": {
+    "url": "https://github.com/ThySummer14/qoder-purge/issues"
+  },
+  "keywords": [
+    "qoder",
+    "qodercli",
+    "agents",
+    "system-prompt",
+    "rules",
+    "coding-assistant"
+  ]
+}
