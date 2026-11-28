@@ -2,6 +2,8 @@
 
 支持 **Qoder CN App 原生插件**、Qoder CLI 提示词/权限配置与项目规则管理的工具。受 [dsh-purge](https://github.com/YuJunZhiXue/dsh-purge) 启发，针对 Qoder 独立实现。
 
+> 当前为开发中的 `0.2.0` 交接版本，不是原项目的完整复刻。已实现内容、验证范围、未完成项和接手顺序见 [docs/HANDOFF.md](docs/HANDOFF.md)。
+
 App 端使用本地插件和自定义智能体；CLI 端采用官方启动参数与受控 `AGENTS.md` 块。不修改 Qoder 的 JavaScript bundle，不需要随每次 Qoder 升级追逐二进制补丁。
 
 ## 功能
@@ -33,7 +35,7 @@ npm run install:app
 
 Global Qoder 使用 `node scripts/install-app.mjs --site qoder`；自定义配置根目录使用 `--config-dir <目录>`。
 
-也可以不执行安装脚本，改在 App 的 **扩展 → 插件 → 添加插件 → 导入插件** 中选择 `dist/qoder-purge-0.1.0.zip`。两种方式选一种即可，不要重复安装。
+也可以不执行安装脚本，改在 App 的 **扩展 → 插件 → 添加插件 → 导入插件** 中选择 `dist/qoder-purge-0.2.0.zip`。两种方式选一种即可，不要重复安装。
 
 ### 在 App 中使用
 

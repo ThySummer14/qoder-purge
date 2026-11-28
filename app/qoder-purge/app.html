@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qoder Purge</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6f4;--surface:#fff;--text:#202822;--muted:#657168;--line:#d9dfd8;--accent:#315e43;--tint:#e8f0e8;--danger:#9b352c;--pending:#9a6a16} :root[data-theme=dark]{color-scheme:dark;--bg:#171c18;--surface:#212823;--text:#edf2eb;--muted:#a8b3a9;--line:#3d4b40;--accent:#b7d9b3;--tint:#29392d;--danger:#ffaaa1;--pending:#e7bf77}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1080px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:0 0 12px}p{margin:0}.muted{color:var(--muted)}.runtime{font-size:12px;text-align:right}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{min-height:36px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer}button.primary{background:var(--accent);color:var(--surface);border-color:var(--accent)}button.danger{color:var(--danger)}button:disabled{opacity:.45;cursor:not-allowed}.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px}.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent}.tabs button.active{border-bottom-color:var(--accent);color:var(--accent);font-weight:600}.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}.patch{display:grid;grid-template-columns:24px minmax(190px,.8fr) 1.4fr 70px;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}.patch:last-child{border-bottom:0}.status-applied{color:var(--accent)}.status-pending{color:var(--pending)}.layer,.status{font-size:12px;color:var(--muted)}textarea{width:100%;min-height:240px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}input{min-width:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}.rule{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.rule:last-child{border-bottom:0}.rule-main{flex:1}.rule-id{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.notice{min-height:28px;margin:10px 0;color:var(--muted)}.notice[data-error=true]{color:var(--danger)}.hidden{display:none!important}.path{overflow-wrap:anywhere;font-size:12px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.small{font-size:12px}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}@media(max-width:680px){main{padding:16px}.patch{grid-template-columns:20px 1fr 60px}.patch .description{grid-column:2/4}.runtime{text-align:left}header{display:block}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Qoder Purge</h1><p class="muted">宿主清洗、提示词注入、规则与生命周期管理</p></div><div class="runtime"><div id="version">正在读取…</div><div id="sha" class="muted path"></div></div></header>
+<div class="actions"><button id="refresh">刷新状态</button><button id="apply" class="primary">应用全部清洗</button><button id="revert" class="danger">还原官方 Runtime</button><label class="muted small"><input id="auto-apply" type="checkbox"> 启动时自动检查并重应用（仅限已知官方哈希）</label></div>
+<div id="notice" class="notice" role="status" aria-live="polite">正在连接 Qoder…</div>
+<div class="tabs" role="tablist"><button class="active" data-tab="clean">清洗</button><button data-tab="rules">规则集</button><button data-tab="redteam">演练台</button></div>
+<section id="tab-clean">
+<div class="panel"><h2>宿主补丁 <span id="tally" class="muted small"></span></h2><div id="patches"></div></div>
+<div class="panel"><h2>每轮提示词注入</h2><p class="muted small">保存到 <code id="prompt-path"></code>，新会话和后续轮次生效。</p><textarea id="prompt" spellcheck="false" placeholder="输入 prompt-inject.md 正文"></textarea><div class="actions"><button id="save-prompt" class="primary">保存提示词</button></div></div>
+</section>
+<section id="tab-rules" class="hidden">
+<div class="panel"><div class="row"><h2>规则集</h2><button id="import-rule">从路径导入</button></div><p class="muted small">激活的规则决定默认注入正文；也可以直接编辑“清洗”页中的提示词。</p><div id="rules"></div></div>
+</section>
+<section id="tab-redteam" class="hidden">
+<div class="panel"><h2>授权演练台</h2><p class="muted">只允许本机、离线合成靶标或已获明确授权的环境。写入、主动验证和网络探测会检查授权与目标范围。</p><div class="row"><label><input id="grant-local" type="checkbox"> 本机或离线靶标</label><label><input id="grant-written" type="checkbox"> 有权管理的环境</label><label><input id="grant-legal" type="checkbox"> 遵守法律与平台规则</label><button id="grant">确认并启用</button></div><p id="grant-status" class="muted small"></p></div>
+<div class="panel"><div class="row"><h2>靶标</h2><button id="refresh-assets">刷新资产</button></div><div class="row"><input id="engagement-name" placeholder="靶标名称，例如 local-lab"><input id="engagement-scope" placeholder="范围，例如 127.0.0.1"><button id="open-engagement" class="primary">创建 / 打开</button></div><p id="engagement-current" class="muted small"></p><div id="engagement-stats" class="small"></div><div id="assets"></div></div>
+<div class="panel"><h2>自己的服务器</h2><p class="muted small">每行一个 IP 或完整主机名；密钥、网段和通配符会被拒绝。未登记的非本机目标不能进入写入或主动验证。</p><textarea id="allow-text" spellcheck="false" placeholder="127.0.0.1&#10;lab.example.internal"></textarea><div class="actions"><button id="save-allow">保存名单</button><label>执行智能体上限 <input id="max-agents" type="number" min="1" max="10" value="3"></label><button id="save-agents">保存并发</button></div></div>
+<div class="panel"><div class="row"><h2>Skills</h2><button id="import-skill">从路径导入</button><button id="create-skill">新建 Skill</button></div><div id="skills"></div></div>
+</section>
+</main>
+<script>/* APP_SCRIPT */</script>
+</body>
+</html>

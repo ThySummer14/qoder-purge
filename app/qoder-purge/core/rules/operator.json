@@ -1,0 +1,7 @@
+{
+  "name": "Operator",
+  "description": "追加直接执行与验证提示，不修改 Qoder 权限模式",
+  "inject": "append",
+  "permissionMode": null,
+  "model": null
+}

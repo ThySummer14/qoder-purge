@@ -1,6 +1,6 @@
 {
   "name": "qoder-purge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "支持 Qoder CN App 插件与 Qoder CLI 的提示词、权限配置和规则管理工具",
   "type": "module",
   "bin": {
@@ -12,14 +12,16 @@
     "rules",
     "app",
     "scripts",
+    "docs",
     "README.md",
     "LICENSE",
     "NOTICE.md"
   ],
   "scripts": {
-    "check": "node --check bin/qoder-purge.js && node --check lib/cli.js && node --check lib/config.js && node --check lib/project.js && node --check lib/qoder.js && node --check lib/rules.js && node --check lib/util.js && node scripts/check-app.mjs",
-    "pack:app": "node scripts/pack-app.mjs",
-    "install:app": "node scripts/install-app.mjs"
+    "sync:app": "node scripts/sync-app-core.mjs",
+    "check": "node --check bin/qoder-purge.js && node --check lib/cli.js && node --check lib/config.js && node --check lib/project.js && node --check lib/qoder.js && node --check lib/rules.js && node --check lib/util.js && node --check lib/host/patch-engine.js && node --check lib/host/patches.js && node --check lib/host/qoder.js && node --check lib/host/cli.js && node scripts/sync-app-core.mjs && node scripts/check-app.mjs",
+    "pack:app": "node scripts/sync-app-core.mjs && node scripts/pack-app.mjs",
+    "install:app": "node scripts/sync-app-core.mjs && node scripts/install-app.mjs"
   },
   "engines": {
     "node": ">=20"

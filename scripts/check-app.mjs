@@ -76,7 +76,7 @@ export function checkAppPlugin() {
     }
     agentCount += 1;
   }
-  assert(agentCount === 2, `预期 2 个 Agent，实际 ${agentCount}`);
+  assert(agentCount === 8, `预期 8 个 Agent，实际 ${agentCount}`);
   return { manifest, fileCount: files.length, skillCount: skillIds.size, agentCount };
 }
 

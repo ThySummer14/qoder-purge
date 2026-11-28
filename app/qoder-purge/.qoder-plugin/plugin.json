@@ -1,7 +1,7 @@
 {
   "name": "qoder-purge",
   "displayName": "Qoder Purge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Operator and autonomous coding profiles with reusable skills and agents.",
   "descriptionZh": "提供可减少重复确认的操作员与自主执行工作流，包含两个技能和两个本地智能体。",
   "author": {
